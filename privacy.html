@@ -387,7 +387,7 @@
   <div class="container-narrow">
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective November 23, 2026</p>
+    <p class="effective">Effective December 12, 2026</p>
   </div>
 </header>
 
@@ -436,8 +436,8 @@
     <br><br>
     <strong>Real-time voice ("Hey Pico", Pro&nbsp;Max)</strong> works differently. Your microphone audio streams live through <strong>LiveKit</strong> (a real-time media service) to our voice assistant, which runs on <strong>Fly.io</strong> servers in the United States, and on into <strong>Google Gemini Live</strong>, which listens and replies in the same conversation. In this mode your raw audio — not just a transcript — is handled by LiveKit, Fly.io and Google. The assistant also looks up your own business records while you talk, so that it can answer questions about them.
     <br><br>
-    Receipt scanning is a separate flow again: the text read off the receipt is sent to <strong>Google Gemini</strong> for itemisation (the receipt image itself is never sent to Gemini). All AI calls are processed server-side via secure edge functions; no AI provider keys are embedded in the app.</li>
-  <li><strong>On-device OCR</strong>. Google ML Kit extracts text from receipt images entirely on your device, so no image is sent to any AI provider to be read. The receipt photo itself is still uploaded to your own Supabase storage, so it syncs across your devices and stays attached to the expense as evidence.</li>
+    Receipt scanning is a separate flow again. In the phone apps, the text is read on your device and only that text is sent to <strong>Google Gemini</strong>. The receipt photo is not. In the web app, your browser cannot read the text itself, so the receipt photo is sent through our servers to <strong>Google Gemini</strong> to read it. All AI calls are processed server-side via secure edge functions; no AI provider keys are embedded in the app.</li>
+  <li><strong>On-device OCR</strong> (phone apps). Google ML Kit extracts text from receipt images entirely on your device, so the phone apps send no receipt image to any AI provider to be read. In both the phone apps and the web app, the receipt photo itself is uploaded to your own Supabase storage, so it syncs across your devices and stays attached to the expense as evidence.</li>
   <li><strong>Payments</strong>, when your customer pays an invoice through its pay link or QR code, Stripe processes the transaction. We store the payment status and a reference to the Stripe session, never anyone&rsquo;s card details.</li>
 <li><strong>Email</strong>, sign-in, password and account emails to you, and the invoices, quotes and receipts you choose to email to a customer, are delivered through Resend. We may also email you about your account or subscription, to answer your support requests, and occasionally to ask for feedback about the service. You can ask us to stop the feedback emails at any time. We may also send you product updates and offers by email. Every such email includes a way to unsubscribe.</li>
 <li><strong>&ldquo;Hey&nbsp;Pico&rdquo; wake word</strong> (phone apps, Pro&nbsp;Max), when you turn it on, the phone listens for the phrase using a small model that runs entirely on the device. Nothing is recorded or transmitted until the phrase is detected and a voice session begins, which the app shows on screen.</li>
@@ -451,7 +451,7 @@
   <tr><th>Service</th><th>Data received</th><th>Purpose</th></tr>
   <tr><td>Supabase</td><td>All synced business data, your account, and the files you upload</td><td>Cloud database, authentication and file storage, on servers in the United States</td></tr>
   <tr><td>Google Sign-In / Sign in with Apple</td><td>Your name and email address from that account, only if you choose that sign-in method</td><td>Authentication</td></tr>
-  <tr><td>Google Gemini</td><td>Text read off your receipts (not the images), and transcripts of job voice notes</td><td>Itemising receipts and extracting job details</td></tr>
+  <tr><td>Google Gemini</td><td>Receipts: from the phone apps, the text read off them (not the photos); from the web app, the receipt photos. Also transcripts of job voice notes</td><td>Itemising receipts and extracting job details</td></tr>
   <tr><td>Google Gemini Live</td><td><strong>Your microphone audio, live</strong>, plus the business context the assistant needs to answer you</td><td>The real-time "Hey Pico" voice assistant (Pro&nbsp;Max)</td></tr>
   <tr><td>LiveKit</td><td><strong>Your microphone audio, live</strong></td><td>Carrying the real-time voice conversation between your phone and the assistant (Pro&nbsp;Max)</td></tr>
   <tr><td>Fly.io</td><td><strong>Your microphone audio, live</strong>, and the business records the assistant looks up to answer you</td><td>Running the voice assistant service itself, on servers in the United States (Pro&nbsp;Max)</td></tr>
